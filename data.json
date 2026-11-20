@@ -140,7 +140,7 @@
       "precio": null,
       "imagen": "img/p12.jpg",
       "visible": true,
-      "agotado": false
+      "agotado": true
     }
   ]
 }
