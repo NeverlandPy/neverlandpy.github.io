@@ -270,6 +270,13 @@ body[data-v="ubicacion"] #ubicacion,body[data-v="catalogo"] #catalogo,body[data-
 .hub .orb-c{width:36%;gap:4px}
 .hub .orb-c img{width:70%;height:auto}
 .hub .orb-n{background:rgba(255,255,255,.9)}
+.orb-n.ph{background-size:150% auto;background-position:50% 55%;background-repeat:no-repeat;background-color:var(--lav);border:3px solid #fff;outline:2px solid var(--ink);justify-content:flex-end;padding:0 4px 11%;color:#fff;overflow:hidden;isolation:isolate}
+.orb-n.ph::before{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(to top,rgba(20,17,15,.78) 4%,rgba(20,17,15,.3) 32%,rgba(20,17,15,0) 58%);z-index:-1}
+.orb-n.ph b,.orb-n.ph small{text-shadow:0 1px 6px rgba(0,0,0,.6);color:#fff;opacity:1}
+.orb-n.ph.on{background-color:var(--lav);color:#fff;box-shadow:0 0 0 5px var(--lav-d),0 16px 26px -10px rgba(155,134,243,.95)}
+.orb-n.ico{background:var(--grad);border:3px solid #fff;outline:2px solid var(--ink)}
+.orb-n.ico .e{font-size:clamp(24px,7vw,38px);line-height:1}
+.hub .orb-n.ph small{font-size:13px}
 .hub .orb-n b{font-size:clamp(11px,3vw,15px)}
 .hub .orb-n small{font-size:18px;opacity:1;line-height:1}
 .tabbar{display:none}
@@ -515,6 +522,7 @@ body[data-v="ubicacion"] #ubicacion,body[data-v="catalogo"] #catalogo,body[data-
       if (p.marca) { if (!counts[p.marca]) { counts[p.marca] = 0; order.push(p.marca); } counts[p.marca]++; }
       if (p.categoria && cats.indexOf(p.categoria) < 0) cats.push(p.categoria);
     });
+    var photo = {}; prods.forEach(function (p) { if (p.marca && !photo[p.marca] && p.imagen) photo[p.marca] = p.imagen; });
     order.sort(function (x, y) { return counts[y] - counts[x]; });
     var box = $('#orbit'), n = order.length;
     if (n < 2) { $('#fogon').hidden = true; }
@@ -523,7 +531,7 @@ body[data-v="ubicacion"] #ubicacion,body[data-v="catalogo"] #catalogo,body[data-
       box.innerHTML = '<i class="orb-line"></i><button type="button" class="orb-c" id="orb-c" aria-label="Ver todas las marcas"><b class="brush" id="orb-t">Todas</b><span id="orb-n"></span></button>' +
         order.map(function (m, i) {
           var a = -Math.PI / 2 + 2 * Math.PI * i / n;
-          return '<button type="button" class="orb-n" data-b="' + esc(m) + '" style="left:' + (50 + R * Math.cos(a)).toFixed(2) + '%;top:' + (50 + R * Math.sin(a)).toFixed(2) + '%;width:' + w.toFixed(2) + '%"><b>' + esc(m) + '</b><small>' + counts[m] + '</small></button>';
+          return '<button type="button" class="orb-n ph" data-b="' + esc(m) + '" style="background-image:url(\'' + esc(photo[m] || '') + '\');left:' + (50 + R * Math.cos(a)).toFixed(2) + '%;top:' + (50 + R * Math.sin(a)).toFixed(2) + '%;width:' + w.toFixed(2) + '%"><b>' + esc(m) + '</b><small>' + counts[m] + '</small></button>';
         }).join('');
       box.addEventListener('click', function (e) {
         var b = e.target.closest('.orb-n'), c = e.target.closest('.orb-c');
@@ -563,20 +571,24 @@ body[data-v="ubicacion"] #ubicacion,body[data-v="catalogo"] #catalogo,body[data-
   function hub(prods) {
     var box = $('#hubring'); if (!box) return;
     var nb = {}; prods.forEach(function (p) { if (p.marca) nb[p.marca] = 1; });
+    var byId = {}; prods.forEach(function (p) { byId[p.id] = p; });
+    var img = function (id) { return byId[id] ? byId[id].imagen : ''; };
     var items = [
-      ['Catálogo', String(prods.length), { v: 'catalogo' }],
-      ['Marcas', String(Object.keys(nb).length), { v: 'catalogo', b: 'focus' }],
-      ['Running', String(prods.filter(function (p) { return p.categoria === 'Running'; }).length), { v: 'catalogo', c: 'Running' }],
-      ['Casual', String(prods.filter(function (p) { return p.categoria === 'Casual'; }).length), { v: 'catalogo', c: 'Casual' }],
-      ['Cómo comprar', '→', { v: 'visita' }],
-      ['Dónde estamos', '📍', { v: 'ubicacion' }],
-      ['WhatsApp', '💬', { wa: 1 }]
+      ['Catálogo', String(prods.length), { v: 'catalogo' }, img('p14')],
+      ['Marcas', String(Object.keys(nb).length), { v: 'catalogo', b: 'focus' }, img('p38')],
+      ['Running', String(prods.filter(function (p) { return p.categoria === 'Running'; }).length), { v: 'catalogo', c: 'Running' }, img('p31')],
+      ['Casual', String(prods.filter(function (p) { return p.categoria === 'Casual'; }).length), { v: 'catalogo', c: 'Casual' }, img('p42')],
+      ['Cómo comprar', '🛍️', { v: 'visita' }, ''],
+      ['Dónde estamos', '📍', { v: 'ubicacion' }, ''],
+      ['WhatsApp', '💬', { wa: 1 }, '']
     ];
     var n = items.length, R = 38, w = 22;
     box.innerHTML = '<i class="orb-line"></i><div class="orb-c" style="cursor:default"><span class="ic"></span><b class="brush" style="font-size:clamp(22px,6vw,34px)">Neverland</b></div>' +
       items.map(function (it, i) {
         var a = -Math.PI / 2 + 2 * Math.PI * i / n;
-        return '<button type="button" class="orb-n" data-i="' + i + '" style="left:' + (50 + R * Math.cos(a)).toFixed(2) + '%;top:' + (50 + R * Math.sin(a)).toFixed(2) + '%;width:' + w + '%"><b>' + esc(it[0]) + '</b><small>' + esc(it[1]) + '</small></button>';
+        var pos = 'left:' + (50 + R * Math.cos(a)).toFixed(2) + '%;top:' + (50 + R * Math.sin(a)).toFixed(2) + '%;width:' + w + '%';
+        if (it[3]) return '<button type="button" class="orb-n ph" data-i="' + i + '" style="background-image:url(\'' + esc(it[3]) + '\');' + pos + '"><b>' + esc(it[0]) + '</b></button>';
+        return '<button type="button" class="orb-n ico" data-i="' + i + '" style="' + pos + '"><span class="e">' + it[1] + '</span><b>' + esc(it[0]) + '</b></button>';
       }).join('');
     box.onclick = function (e) {
       var b = e.target.closest('.orb-n'); if (!b) return; var it = items[+b.getAttribute('data-i')][2];
