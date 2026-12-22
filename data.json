@@ -27,7 +27,6 @@
       "nombre": "Nike Journey Run",
       "marca": "Nike",
       "categoria": "Running",
-      "precio": null,
       "imagen": "img/p1.jpg",
       "visible": true,
       "agotado": false
@@ -37,7 +36,6 @@
       "nombre": "Under Armour Charged Assert 10",
       "marca": "Under Armour",
       "categoria": "Running",
-      "precio": null,
       "imagen": "img/p2.jpg",
       "visible": true,
       "agotado": false
@@ -47,7 +45,6 @@
       "nombre": "Nike Comfi Ride",
       "marca": "Nike",
       "categoria": "Running",
-      "precio": null,
       "imagen": "img/p3.jpg",
       "visible": true,
       "agotado": false
@@ -57,7 +54,6 @@
       "nombre": "Under Armour Charged Assert 10",
       "marca": "Under Armour",
       "categoria": "Casual",
-      "precio": null,
       "imagen": "img/p4.jpg",
       "visible": true,
       "agotado": false
@@ -67,7 +63,6 @@
       "nombre": "Nike Winflo",
       "marca": "Nike",
       "categoria": "Running",
-      "precio": null,
       "imagen": "img/p5.jpg",
       "visible": true,
       "agotado": false
@@ -77,7 +72,6 @@
       "nombre": "Adidas Lite Racer beige",
       "marca": "Adidas",
       "categoria": "Casual",
-      "precio": null,
       "imagen": "img/p6.jpg",
       "visible": true,
       "agotado": false
@@ -87,7 +81,6 @@
       "nombre": "Lotto negro y blanco",
       "marca": "Lotto",
       "categoria": "Running",
-      "precio": null,
       "imagen": "img/p7.jpg",
       "visible": true,
       "agotado": false
@@ -97,7 +90,6 @@
       "nombre": "Vans Old Skool azul marino",
       "marca": "Vans",
       "categoria": "Casual",
-      "precio": null,
       "imagen": "img/p8.jpg",
       "visible": true,
       "agotado": false
@@ -107,7 +99,6 @@
       "nombre": "Puma Anzarun Lite gris y rosa",
       "marca": "Puma",
       "categoria": "Running",
-      "precio": null,
       "imagen": "img/p9.jpg",
       "visible": true,
       "agotado": false
@@ -117,7 +108,6 @@
       "nombre": "Lotto azul marino",
       "marca": "Lotto",
       "categoria": "Running",
-      "precio": null,
       "imagen": "img/p10.jpg",
       "visible": true,
       "agotado": false
@@ -127,7 +117,6 @@
       "nombre": "Adidas VL Court Bold blanco y negro",
       "marca": "Adidas",
       "categoria": "Casual",
-      "precio": null,
       "imagen": "img/p11.jpg",
       "visible": true,
       "agotado": false
@@ -137,10 +126,342 @@
       "nombre": "Lotto negro total",
       "marca": "Lotto",
       "categoria": "Running",
-      "precio": null,
       "imagen": "img/p12.jpg",
       "visible": true,
       "agotado": true
+    },
+    {
+      "id": "p13",
+      "nombre": "Lotto negro suela blanca",
+      "marca": "Lotto",
+      "categoria": "Running",
+      "imagen": "img/p13.jpg",
+      "visible": true,
+      "agotado": false
+    },
+    {
+      "id": "p14",
+      "nombre": "Lotto blanco y beige",
+      "marca": "Lotto",
+      "categoria": "Running",
+      "imagen": "img/p14.jpg",
+      "visible": true,
+      "agotado": false
+    },
+    {
+      "id": "p15",
+      "nombre": "Lotto negro y oliva",
+      "marca": "Lotto",
+      "categoria": "Running",
+      "imagen": "img/p15.jpg",
+      "visible": true,
+      "agotado": false
+    },
+    {
+      "id": "p16",
+      "nombre": "Lotto negro logo rosa",
+      "marca": "Lotto",
+      "categoria": "Running",
+      "imagen": "img/p16.jpg",
+      "visible": true,
+      "agotado": false
+    },
+    {
+      "id": "p17",
+      "nombre": "Lotto negro logo gris",
+      "marca": "Lotto",
+      "categoria": "Running",
+      "imagen": "img/p17.jpg",
+      "visible": true,
+      "agotado": false
+    },
+    {
+      "id": "p18",
+      "nombre": "Nike Flex negro total",
+      "marca": "Nike",
+      "categoria": "Running",
+      "imagen": "img/p18.jpg",
+      "visible": true,
+      "agotado": false
+    },
+    {
+      "id": "p19",
+      "nombre": "Nike Air negro",
+      "marca": "Nike",
+      "categoria": "Running",
+      "imagen": "img/p19.jpg",
+      "visible": true,
+      "agotado": false
+    },
+    {
+      "id": "p20",
+      "nombre": "Nike negro y dorado",
+      "marca": "Nike",
+      "categoria": "Running",
+      "imagen": "img/p20.jpg",
+      "visible": true,
+      "agotado": false
+    },
+    {
+      "id": "p21",
+      "nombre": "Nike blanco y verde",
+      "marca": "Nike",
+      "categoria": "Running",
+      "imagen": "img/p21.jpg",
+      "visible": true,
+      "agotado": false
+    },
+    {
+      "id": "p22",
+      "nombre": "Nike Air gris claro",
+      "marca": "Nike",
+      "categoria": "Running",
+      "imagen": "img/p22.jpg",
+      "visible": true,
+      "agotado": false
+    },
+    {
+      "id": "p23",
+      "nombre": "Nike Comfi Ride gris",
+      "marca": "Nike",
+      "categoria": "Running",
+      "imagen": "img/p23.jpg",
+      "visible": true,
+      "agotado": false
+    },
+    {
+      "id": "p24",
+      "nombre": "Nike Comfi Ride violeta",
+      "marca": "Nike",
+      "categoria": "Running",
+      "imagen": "img/p24.jpg",
+      "visible": true,
+      "agotado": false
+    },
+    {
+      "id": "p25",
+      "nombre": "Nike Court Vision gris y blanco",
+      "marca": "Nike",
+      "categoria": "Casual",
+      "imagen": "img/p25.jpg",
+      "visible": true,
+      "agotado": false
+    },
+    {
+      "id": "p26",
+      "nombre": "Nike Court Vision azul marino",
+      "marca": "Nike",
+      "categoria": "Casual",
+      "imagen": "img/p26.jpg",
+      "visible": true,
+      "agotado": false
+    },
+    {
+      "id": "p27",
+      "nombre": "Under Armour negro y rosa",
+      "marca": "Under Armour",
+      "categoria": "Running",
+      "imagen": "img/p27.jpg",
+      "visible": true,
+      "agotado": false
+    },
+    {
+      "id": "p28",
+      "nombre": "Under Armour violeta",
+      "marca": "Under Armour",
+      "categoria": "Running",
+      "imagen": "img/p28.jpg",
+      "visible": true,
+      "agotado": false
+    },
+    {
+      "id": "p29",
+      "nombre": "Under Armour magenta",
+      "marca": "Under Armour",
+      "categoria": "Running",
+      "imagen": "img/p29.jpg",
+      "visible": true,
+      "agotado": false
+    },
+    {
+      "id": "p30",
+      "nombre": "Under Armour menta",
+      "marca": "Under Armour",
+      "categoria": "Running",
+      "imagen": "img/p30.jpg",
+      "visible": true,
+      "agotado": false
+    },
+    {
+      "id": "p31",
+      "nombre": "Under Armour gris y amarillo",
+      "marca": "Under Armour",
+      "categoria": "Running",
+      "imagen": "img/p31.jpg",
+      "visible": true,
+      "agotado": false
+    },
+    {
+      "id": "p32",
+      "nombre": "Under Armour Charged negro",
+      "marca": "Under Armour",
+      "categoria": "Running",
+      "imagen": "img/p32.jpg",
+      "visible": true,
+      "agotado": false
+    },
+    {
+      "id": "p33",
+      "nombre": "Puma rosa",
+      "marca": "Puma",
+      "categoria": "Running",
+      "imagen": "img/p33.jpg",
+      "visible": true,
+      "agotado": false
+    },
+    {
+      "id": "p34",
+      "nombre": "Puma negro y blanco",
+      "marca": "Puma",
+      "categoria": "Casual",
+      "imagen": "img/p34.jpg",
+      "visible": true,
+      "agotado": false
+    },
+    {
+      "id": "p35",
+      "nombre": "Puma beige gamuza",
+      "marca": "Puma",
+      "categoria": "Casual",
+      "imagen": "img/p35.jpg",
+      "visible": true,
+      "agotado": false
+    },
+    {
+      "id": "p36",
+      "nombre": "Puma negro y rojo",
+      "marca": "Puma",
+      "categoria": "Casual",
+      "imagen": "img/p36.jpg",
+      "visible": true,
+      "agotado": false
+    },
+    {
+      "id": "p37",
+      "nombre": "Puma SlipTech blanco",
+      "marca": "Puma",
+      "categoria": "Running",
+      "imagen": "img/p37.jpg",
+      "visible": true,
+      "agotado": false
+    },
+    {
+      "id": "p38",
+      "nombre": "Puma Roma",
+      "marca": "Puma",
+      "categoria": "Casual",
+      "imagen": "img/p38.jpg",
+      "visible": true,
+      "agotado": false
+    },
+    {
+      "id": "p39",
+      "nombre": "Adidas Grand Court negro y blanco",
+      "marca": "Adidas",
+      "categoria": "Casual",
+      "imagen": "img/p39.jpg",
+      "visible": true,
+      "agotado": false
+    },
+    {
+      "id": "p40",
+      "nombre": "Adidas Rapidmove negro",
+      "marca": "Adidas",
+      "categoria": "Running",
+      "imagen": "img/p40.jpg",
+      "visible": true,
+      "agotado": false
+    },
+    {
+      "id": "p41",
+      "nombre": "Adidas azul y gris",
+      "marca": "Adidas",
+      "categoria": "Running",
+      "imagen": "img/p41.jpg",
+      "visible": true,
+      "agotado": false
+    },
+    {
+      "id": "p42",
+      "nombre": "Adidas marrón gamuza",
+      "marca": "Adidas",
+      "categoria": "Casual",
+      "imagen": "img/p42.jpg",
+      "visible": true,
+      "agotado": false
+    },
+    {
+      "id": "p43",
+      "nombre": "Adidas blanco y azul marino",
+      "marca": "Adidas",
+      "categoria": "Running",
+      "imagen": "img/p43.jpg",
+      "visible": true,
+      "agotado": false
+    },
+    {
+      "id": "p44",
+      "nombre": "Diadora negro",
+      "marca": "Diadora",
+      "categoria": "Running",
+      "imagen": "img/p44.jpg",
+      "visible": true,
+      "agotado": false
+    },
+    {
+      "id": "p45",
+      "nombre": "Diadora negro y blanco",
+      "marca": "Diadora",
+      "categoria": "Running",
+      "imagen": "img/p45.jpg",
+      "visible": true,
+      "agotado": false
+    },
+    {
+      "id": "p46",
+      "nombre": "Diadora rosa",
+      "marca": "Diadora",
+      "categoria": "Running",
+      "imagen": "img/p46.jpg",
+      "visible": true,
+      "agotado": false
+    },
+    {
+      "id": "p47",
+      "nombre": "Vans Old Skool negro total",
+      "marca": "Vans",
+      "categoria": "Casual",
+      "imagen": "img/p47.jpg",
+      "visible": true,
+      "agotado": false
+    },
+    {
+      "id": "p48",
+      "nombre": "Vans Old Skool negro charol",
+      "marca": "Vans",
+      "categoria": "Casual",
+      "imagen": "img/p48.jpg",
+      "visible": true,
+      "agotado": false
+    },
+    {
+      "id": "p49",
+      "nombre": "Vans Old Skool negro y caramelo",
+      "marca": "Vans",
+      "categoria": "Casual",
+      "imagen": "img/p49.jpg",
+      "visible": true,
+      "agotado": false
     }
   ]
 }
