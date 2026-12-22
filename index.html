@@ -156,6 +156,26 @@ h2 .sp{display:inline-block;width:78px;height:41px;vertical-align:top;margin:10p
 .chip:hover{transform:translateY(-2px)}
 .chip.on{background:var(--ink);color:var(--paper)}
 
+.fogon{display:flex;flex-direction:column;align-items:center;gap:14px;margin:6px 0 34px}
+.fogon .lead{font-size:15px;font-weight:700;color:var(--lav-d);letter-spacing:.08em;text-transform:uppercase;text-align:center}
+.orbit{position:relative;width:min(100%,440px);aspect-ratio:1}
+.orb-line{position:absolute;left:12%;top:12%;width:76%;height:76%;border-radius:50%;border:2px dashed rgba(155,134,243,.7);animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.orb-c{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:38%;aspect-ratio:1;border-radius:50%;border:3px solid var(--ink);background:var(--grad);box-shadow:inset 0 0 0 6px rgba(255,255,255,.6),0 22px 40px -22px rgba(155,134,243,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px;cursor:pointer;color:var(--ink);font-family:inherit;transition:transform .3s}
+.orb-c:hover{transform:translate(-50%,-50%) scale(1.04)}
+.orb-c b{font-size:clamp(24px,7vw,40px);line-height:1;font-weight:400}
+.orb-c span{font-size:13px;font-weight:700}
+.orb-n{position:absolute;transform:translate(-50%,-50%);aspect-ratio:1;border-radius:50%;border:2px solid var(--ink);background:rgba(255,255,255,.82);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px;cursor:pointer;font-family:inherit;color:var(--ink);transition:all .25s;box-shadow:0 14px 24px -16px rgba(155,134,243,.9)}
+.orb-n:hover{transform:translate(-50%,-50%) scale(1.08)}
+.orb-n b{font-size:clamp(11px,3.1vw,15px);font-weight:700;line-height:1.1;text-align:center}
+.orb-n small{font-size:11px;font-weight:700;opacity:.65;margin-top:2px}
+.orb-n.on{background:var(--ink);color:var(--paper);transform:translate(-50%,-50%) scale(1.1)}
+.tools{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;margin-bottom:10px}
+.find{flex:1 1 240px;display:flex;align-items:center;gap:10px;min-height:48px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:rgba(255,255,255,.8)}
+.find svg{width:20px;height:20px;flex:none}
+.find input{flex:1;min-width:0;border:0;background:none;outline:0;font:500 16px 'DM Sans',sans-serif;color:var(--ink)}
+.shown{margin:0 0 26px;font-size:16px;font-weight:700;color:var(--muted)}
+.shown a{color:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:36px 26px}
 .card{position:relative;display:flex;flex-direction:column;gap:16px;perspective:900px}
 .card.hide{display:none}
@@ -174,6 +194,12 @@ h2 .sp{display:inline-block;width:78px;height:41px;vertical-align:top;margin:10p
 .more{grid-column:1/-1;position:relative;overflow:hidden;min-height:220px;padding:36px;border-radius:var(--r);background:var(--grad);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;box-shadow:inset 0 0 0 6px rgba(255,255,255,.5)}
 .more p{font-size:clamp(40px,7vw,68px);line-height:1}
 .empty{color:var(--muted);font-size:18px}
+@media(max-width:640px){
+  .grid{grid-template-columns:repeat(2,1fr);gap:26px 14px}
+  .card h3{font-size:16px}.brand{font-size:11px}.meta{padding:0 2px}
+  .card .btn{margin-left:2px;font-size:13px;padding:10px 12px;min-height:40px}
+  .arch{border-width:4px}
+}
 
 /* reveal */
 .rv{opacity:0;transform:translateY(46px) scale(.97);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.9,.3,1);transition-delay:var(--dl,0s)}
@@ -304,9 +330,18 @@ h2 .sp{display:inline-block;width:78px;height:41px;vertical-align:top;margin:10p
   <div class="sec-head rv">
     <p class="kicker">Nuestros modelos</p>
     <h2 class="brush">Catálogo</h2>
-    <p class="sub">Algunos de nuestros modelos. Para ver talles y disponibilidad, escribinos por WhatsApp.</p>
+    <p class="sub">Elegí una marca en el círculo, filtrá por tipo y escribinos por WhatsApp para ver talles y disponibilidad.</p>
   </div>
-  <div id="chips" class="chips rv"></div>
+  <div id="fogon" class="fogon rv">
+    <p class="lead">1 · Elegí una marca</p>
+    <div id="orbit" class="orbit"></div>
+  </div>
+  <p class="lead" style="font-size:15px;font-weight:700;color:var(--lav-d);letter-spacing:.08em;text-transform:uppercase;margin:0 0 12px">2 · Filtrá o buscá tu modelo</p>
+  <div class="tools rv">
+    <label class="find"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="find" type="search" placeholder="Buscar modelo o color" aria-label="Buscar modelo"></label>
+    <div id="chips" class="chips"></div>
+  </div>
+  <p id="shown" class="shown" aria-live="polite"></p>
   <div id="grid" class="grid"></div>
 </section>
 
@@ -376,9 +411,10 @@ h2 .sp{display:inline-block;width:78px;height:41px;vertical-align:top;margin:10p
   mega.innerHTML = txt.split('').map(function (c, i) { return '<span aria-hidden="true" style="--i:' + i + '">' + c + '</span>'; }).join('');
 
   /* ---------- datos ---------- */
+  function nrm(x) { return String(x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
   function card(t, p, i) {
     var meta = [p.marca, p.categoria].filter(Boolean).join(' · ');
-    return '<article class="card rv' + (p.agotado ? ' agotado' : '') + '" data-cat="' + esc(p.categoria || '') + '" style="--dl:' + ((i % 4) * 0.08) + 's">' +
+    return '<article class="card rv' + (p.agotado ? ' agotado' : '') + '" data-cat="' + esc(p.categoria || '') + '" data-b="' + esc(p.marca || '') + '" data-n="' + esc(nrm(p.nombre + ' ' + p.marca)) + '" style="--dl:' + ((i % 4) * 0.08) + 's">' +
       '<div class="tilt"><div class="arch"><img class="bg" loading="lazy" decoding="async" src="' + esc(p.imagen) + '" alt=""><img class="fg" loading="lazy" decoding="async" src="' + esc(p.imagen) + '" alt="' + esc(p.nombre) + '">' + (p.agotado ? '<span class="tag">Agotado</span>' : '') + '</div></div>' +
       '<div class="meta">' + (meta ? '<span class="brand">' + esc(meta) + '</span>' : '') + '<h3>' + esc(p.nombre) + '</h3></div>' +
       '<a class="btn btn-sm btn-dark" href="' + esc(waLink(t, 'Hola! Quisiera consultar por: ' + p.nombre)) + '">Consultar por WhatsApp</a></article>';
@@ -412,22 +448,55 @@ h2 .sp{display:inline-block;width:78px;height:41px;vertical-align:top;margin:10p
     $('#marq').innerHTML = one + one + one + one;
   }
 
-  function chips(prods) {
-    var cats = []; prods.forEach(function (p) { if (p.categoria && cats.indexOf(p.categoria) < 0) cats.push(p.categoria); });
-    var box = $('#chips');
-    if (cats.length < 2) { box.hidden = true; return; }
-    box.innerHTML = ['Todos'].concat(cats).map(function (c, i) { return '<button class="chip' + (i === 0 ? ' on' : '') + '" data-c="' + (i === 0 ? '' : esc(c)) + '">' + esc(c) + '</button>'; }).join('');
-    $$('.chip').forEach(function (b) {
-      b.addEventListener('click', function () {
-        $$('.chip').forEach(function (x) { x.classList.remove('on'); }); b.classList.add('on');
-        var c = b.getAttribute('data-c');
-        $$('#grid .card').forEach(function (el, i) {
-          var show = !c || el.getAttribute('data-cat') === c;
-          el.classList.toggle('hide', !show);
-          if (show) { el.classList.remove('in'); void el.offsetWidth; setTimeout(function () { el.classList.add('in'); }, 40 + i * 40); }
-        });
-      });
+  var F = { b: '', c: '', q: '' }, TOT = 0;
+  function apply() {
+    var vis = 0;
+    $$('#grid .card').forEach(function (el) {
+      var ok = (!F.b || el.getAttribute('data-b') === F.b) && (!F.c || el.getAttribute('data-cat') === F.c) && (!F.q || el.getAttribute('data-n').indexOf(F.q) > -1);
+      var was = el.classList.contains('hide');
+      el.classList.toggle('hide', !ok);
+      if (ok) { vis++; if (was) { el.classList.remove('in'); void el.offsetWidth; (function (e, k) { setTimeout(function () { e.classList.add('in'); }, 40 + k * 30); })(el, vis); } }
     });
+    $$('.orb-n').forEach(function (n) { n.classList.toggle('on', n.getAttribute('data-b') === F.b); });
+    $$('#chips .chip').forEach(function (c) { c.classList.toggle('on', c.getAttribute('data-c') === F.c); });
+    var ot = $('#orb-t'), on = $('#orb-n'); if (ot) { ot.textContent = F.b || 'Todas'; on.textContent = (F.b || F.c || F.q ? vis : TOT) + (((F.b || F.c || F.q ? vis : TOT) === 1) ? ' modelo' : ' modelos'); }
+    var sh = $('#shown');
+    if (!vis) sh.innerHTML = 'No encontramos ese modelo. <a data-wa="Hola! Estoy buscando un modelo que no veo en la web" href="#">Preguntanos por WhatsApp</a>.';
+    else sh.textContent = 'Mostrando ' + vis + (vis === 1 ? ' modelo' : ' modelos') + (F.b ? ' de ' + F.b : '') + (F.c ? ' · ' + F.c : '');
+    var wa = sh.querySelector('[data-wa]'); if (wa && window.__t) wa.href = waLink(window.__t, wa.getAttribute('data-wa'));
+  }
+  function chips(prods) {
+    TOT = prods.length;
+    var counts = {}, order = [], cats = [];
+    prods.forEach(function (p) {
+      if (p.marca) { if (!counts[p.marca]) { counts[p.marca] = 0; order.push(p.marca); } counts[p.marca]++; }
+      if (p.categoria && cats.indexOf(p.categoria) < 0) cats.push(p.categoria);
+    });
+    order.sort(function (x, y) { return counts[y] - counts[x]; });
+    var box = $('#orbit'), n = order.length;
+    if (n < 2) { $('#fogon').hidden = true; }
+    else {
+      var R = 38, chord = 2 * R * Math.sin(Math.PI / n), w = Math.min(22, chord * 0.88);
+      box.innerHTML = '<i class="orb-line"></i><button type="button" class="orb-c" id="orb-c" aria-label="Ver todas las marcas"><b class="brush" id="orb-t">Todas</b><span id="orb-n"></span></button>' +
+        order.map(function (m, i) {
+          var a = -Math.PI / 2 + 2 * Math.PI * i / n;
+          return '<button type="button" class="orb-n" data-b="' + esc(m) + '" style="left:' + (50 + R * Math.cos(a)).toFixed(2) + '%;top:' + (50 + R * Math.sin(a)).toFixed(2) + '%;width:' + w.toFixed(2) + '%"><b>' + esc(m) + '</b><small>' + counts[m] + '</small></button>';
+        }).join('');
+      box.addEventListener('click', function (e) {
+        var b = e.target.closest('.orb-n'), c = e.target.closest('.orb-c');
+        if (b) { var v = b.getAttribute('data-b'); F.b = F.b === v ? '' : v; apply(); }
+        else if (c) { F.b = ''; apply(); }
+      });
+    }
+    var cb = $('#chips');
+    if (cats.length < 2) cb.hidden = true;
+    else {
+      cb.innerHTML = ['Todos los tipos'].concat(cats).map(function (c, i) { return '<button type="button" class="chip' + (i === 0 ? ' on' : '') + '" data-c="' + (i === 0 ? '' : esc(c)) + '">' + esc(c) + '</button>'; }).join('');
+      cb.onclick = function (e) { var b = e.target.closest('.chip'); if (b) { F.c = b.getAttribute('data-c'); apply(); } };
+    }
+    var fi = $('#find'); fi.value = ''; F = { b: '', c: '', q: '' };
+    fi.oninput = function () { F.q = nrm(fi.value.trim()); apply(); };
+    apply();
   }
 
   function render(data) {
@@ -439,7 +508,7 @@ h2 .sp{display:inline-block;width:78px;height:41px;vertical-align:top;margin:10p
       ? prods.map(function (p, i) { return card(t, p, i); }).join('') + '<div class="more rv"><p class="brush">Más modelos en tienda</p><a class="btn btn-dark" data-wa="Hola! Quisiera consultar por más modelos." href="#contacto">Preguntar por WhatsApp</a></div>'
       : '<p class="empty">Pronto vamos a mostrar nuestros productos acá.</p>';
 
-    hero(prods); marquee(prods); chips(prods);
+    window.__t = t; hero(prods); marquee(prods); chips(prods);
 
     $$('[data-wa]').forEach(function (a) { a.href = waLink(t, a.getAttribute('data-wa')); });
     $('#direccion').textContent = t.direccion || '';
