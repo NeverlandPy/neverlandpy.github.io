@@ -1,7 +1,7 @@
 {
   "tienda": {
     "nombre": "Neverland",
-    "estado": "cerrado",
+    "estado": "abierto",
     "aviso": "Por el momento estamos en mantenimiento.",
     "horario": {
       "dias": [
