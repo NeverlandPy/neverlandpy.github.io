@@ -614,7 +614,7 @@ body[data-v="ubicacion"] #ubicacion,body[data-v="catalogo"] #catalogo,body[data-
     if (t.mapa) $('#mapa').href = t.mapa;
 
     var links = [];
-    if (t.whatsapp) links.push('<a href="' + esc(waLink(t, 'Hola!')) + '">+' + esc(String(t.whatsapp).replace(/^(\d{3})(\d{3})(\d{3})(\d{3})$/, '$1 $2 $3 $4')) + '</a>');
+    if (t.whatsapp) links.push('<a href="' + esc(waLink(t, 'Hola!')) + '">+' + esc(String(t.whatsapp).replace(/^(\d{3})(\d{3})(\d{2})(\d{2})(\d{2})$/, '$1 $2 $3 $4 $5')) + '</a>');
     if (t.instagram) links.push('<a href="https://instagram.com/' + esc(t.instagram) + '">@' + esc(t.instagram) + '</a>');
     if (t.email) links.push('<a href="mailto:' + esc(t.email) + '">' + esc(t.email) + '</a>');
     $('#contacto-links').innerHTML = links.join(' · ');
